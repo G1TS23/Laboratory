@@ -175,4 +175,21 @@ public class LaboratoryTest {
         assertEquals(0.0, laboratory.getQuantity("cake"));
         assertEquals(0.0, laboratory.getQuantity("omelet"));
     }
+
+    @Test
+    public void testInitWithReactionsWithProduct() {
+        String[] substances = {"flour", "sugar", "egg", "mushroom"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("omelet", new HashMap<>(){{
+                put("egg", 3.0);
+            }});
+            put("mushroom omelet", new HashMap<>(){{
+                put("omelet", 1.0);
+                put("mushroom", 3.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+        assertEquals(0.0, laboratory.getQuantity("omelet"));
+        assertEquals(0.0, laboratory.getQuantity("mushroom omelet"));
+    }
 }
