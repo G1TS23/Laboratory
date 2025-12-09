@@ -218,5 +218,6 @@ public class LaboratoryTest {
         }};
         laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
         assertDoesNotThrow(() -> laboratory.add("omelet", 2.0));
+        assertEquals(2.0, laboratory.getQuantity("omelet"));
     }
 }
