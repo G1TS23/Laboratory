@@ -56,4 +56,10 @@ public class LaboratoryTest {
         laboratory.add("egg", 3);
         assertEquals(5, laboratory.getQuantity("egg"));
     }
+
+    @Test
+    public void testAddZeroQuantity() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", 0));
+    }
 }
