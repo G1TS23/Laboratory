@@ -31,8 +31,8 @@ public class Laboratory {
                 if (entry.getValue().size() == 1 && substance.getValue() <= 1.0) {
                     throw new IllegalArgumentException("Standalone substance quantities must greater than 1.0");
                 } else {
-                    if (!this.substances.containsKey(substance.getKey())) {
-                        throw new IllegalArgumentException("Substance in reactions not found in substance list: " + substance.getKey());
+                    if (!this.substances.containsKey(substance.getKey()) && !reactions.containsKey(substance.getKey())) {
+                        throw new IllegalArgumentException("Substance in reactions not found in substance nor product list: " + substance.getKey());
                     } else {
                         this.products.put(entry.getKey(), 0.0);
                     }
