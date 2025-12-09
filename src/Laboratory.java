@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 
 public class Laboratory {
 
@@ -9,11 +6,11 @@ public class Laboratory {
 
     public Laboratory(String[] substances) {
         if (substances.length == 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Substance list cannot be empty");
         }
         for (String substance : substances) {
             if (this.substances.containsKey(substance)) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException("Duplicate substance: " + substance);
             } else {
                 this.substances.put(substance, 0.0);
             }
@@ -22,17 +19,17 @@ public class Laboratory {
 
     public double getQuantity(String substance) {
         if (!substances.containsKey(substance)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Substance not found");
         }
         return substances.get(substance);
     }
 
     public void add(String substance, double quantity) {
         if (!substances.containsKey(substance)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Substance not found");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Quantity must be positive");
         }
         substances.compute(substance, (k, currentQuantity) -> currentQuantity + quantity);
     }
