@@ -28,7 +28,6 @@ public class Laboratory {
     }
 
     public void add(String substance, double quantity) {
-        double currentQuantity = substances.get(substance);
-        substances.put(substance, currentQuantity + quantity);
+        substances.compute(substance, (k, currentQuantity) -> currentQuantity + quantity);
     }
 }
