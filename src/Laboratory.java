@@ -5,6 +5,7 @@ import java.util.Map;
 public class Laboratory {
 
     private final HashMap<String, Double> substances = new HashMap<>();
+    private final HashMap<String, HashMap<String, Double>> reactions = new HashMap<>();
 
     public Laboratory(String[] substances, HashMap<String, HashMap<String, Double>> reactions) {
         if (substances.length == 0) {
@@ -32,6 +33,7 @@ public class Laboratory {
                         throw new IllegalArgumentException("Substance in reactions not found in substance nor product list: " + substance.getKey());
                     } else {
                         computeSubstance(entry.getKey(), 0.0);
+                        this.reactions.put(entry.getKey(), entry.getValue());
                     }
                 }
             }
@@ -59,7 +61,14 @@ public class Laboratory {
     }
 
     public void make(String reaction, double quantity) {
-        throw new UnsupportedOperationException("Make method not implemented yet");
+        for (Map.Entry<String, HashMap<String, Double>> entry : reactions.entrySet()) {
+            for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
+                String substanceName = substance.getKey();
+                double requiredQuantity = substance.getValue() * quantity;
+                computeSubstance(substanceName, substances.get(substanceName) - requiredQuantity);
+            }
+            computeSubstance(reaction, substances.get(reaction) + quantity);
+        }
     }
 
     private void computeSubstance(String substance, double quantity) {
