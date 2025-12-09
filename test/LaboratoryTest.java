@@ -42,4 +42,10 @@ public class LaboratoryTest {
         laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("milk", 5));
     }
+
+    @Test
+    public void testAddNegativeQuantity() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", -3));
+    }
 }
