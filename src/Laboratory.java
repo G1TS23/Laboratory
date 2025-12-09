@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.Map;
 
 public class Laboratory {
 
@@ -10,6 +11,12 @@ public class Laboratory {
         }
         if (reactions.isEmpty()) {
             throw new IllegalArgumentException("Reactions cannot be empty");
+        } else {
+            for (Map.Entry<String , HashMap<String, Double>> entry : reactions.entrySet()) {
+                if (entry.getValue().isEmpty()) {
+                    throw new IllegalArgumentException("Reactions must contain at least one substance");
+                }
+            }
         }
         for (String substance : substances) {
             if (this.substances.containsKey(substance)) {
@@ -37,6 +44,6 @@ public class Laboratory {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
-        substances.compute(substance, (k, currentQuantity) -> currentQuantity + quantity);
+        substances.compute(substance, (_, currentQuantity) -> currentQuantity + quantity);
     }
 }
