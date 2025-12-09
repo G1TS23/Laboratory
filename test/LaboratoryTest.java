@@ -286,4 +286,29 @@ public class LaboratoryTest {
         laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
         assertThrows(IllegalArgumentException.class, () -> laboratory.make("cake", -1.0));
     }
+
+    @Test
+    public void testMakeKnownReactionWithDecimalQuantity() {
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("flour", 2.0);
+                put("sugar", 1.0);
+                put("egg", 3.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+        assertDoesNotThrow(() -> laboratory.add("flour", 4.0));
+        assertDoesNotThrow(() -> laboratory.add("sugar", 2.0));
+        assertDoesNotThrow(() -> laboratory.add("egg", 6.0));
+        assertEquals(4.0, laboratory.getQuantity("flour"));
+        assertEquals(2.0, laboratory.getQuantity("sugar"));
+        assertEquals(6.0, laboratory.getQuantity("egg"));
+
+        assertDoesNotThrow(() -> laboratory.make("cake", 0.5));
+        assertEquals(3.0, laboratory.getQuantity("flour"));
+        assertEquals(1.5, laboratory.getQuantity("sugar"));
+        assertEquals(4.5, laboratory.getQuantity("egg"));
+        assertEquals(0.5, laboratory.getQuantity("cake"));
+    }
 }
