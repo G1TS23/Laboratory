@@ -62,7 +62,10 @@ public class Laboratory {
 
     public void make(String reaction, double quantity) {
         if (isNotInStock(reaction)) {
-           throw new IllegalArgumentException("Reaction not found");
+            throw new IllegalArgumentException("Reaction not found");
+        }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
         }
         for (Map.Entry<String, HashMap<String, Double>> entry : reactions.entrySet()) {
             for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
