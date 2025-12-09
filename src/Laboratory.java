@@ -58,6 +58,10 @@ public class Laboratory {
         computeSubstance(substance, substances.get(substance) + quantity);
     }
 
+    public void make(String reaction, double quantity) {
+        throw new UnsupportedOperationException("Make method not implemented yet");
+    }
+
     private void computeSubstance(String substance, double quantity) {
         this.substances.put(substance, quantity);
     }
@@ -65,4 +69,5 @@ public class Laboratory {
     private boolean isNotInStock(String item) {
         return !substances.containsKey(item);
     }
+
 }
