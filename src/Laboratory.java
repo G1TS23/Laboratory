@@ -28,6 +28,9 @@ public class Laboratory {
     }
 
     public void add(String substance, double quantity) {
+        if (!substances.containsKey(substance)) {
+            throw new IllegalArgumentException();
+        }
         substances.compute(substance, (k, currentQuantity) -> currentQuantity + quantity);
     }
 }
