@@ -62,4 +62,11 @@ public class LaboratoryTest {
         laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", 0));
     }
+
+    @Test
+    public void testAddDecimalQuantity() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        laboratory.add("sugar", 2.5);
+        assertEquals(2.5, laboratory.getQuantity("sugar"));
+    }
 }
