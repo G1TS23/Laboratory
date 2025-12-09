@@ -116,4 +116,13 @@ public class LaboratoryTest {
                 NullPointerException.class,
                 () -> new Laboratory(substances, null));
     }
+
+    @Test
+    public void initWithReactionsWithoutSubstance(){
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>());
+        }};
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(substances, reactions));
+    }
 }
