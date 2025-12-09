@@ -95,5 +95,17 @@ public class LaboratoryTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> new Laboratory(substances, reactions));
-        }
+    }
+
+    @Test
+    public void testInitWithValidReactions(){
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("flour", 2.0);
+                put("sugar", 1.0);
+            }});
+        }};
+        assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+    }
 }
