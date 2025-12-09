@@ -25,6 +25,9 @@ public class Laboratory {
     }
 
     public void add(String substance, double quantity) {
+        if (substance == null) {
+            throw new NullPointerException("Substance cannot be null");
+        }
         if (!substances.containsKey(substance)) {
             throw new IllegalArgumentException("Substance not found");
         }
