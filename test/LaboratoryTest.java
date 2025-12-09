@@ -69,4 +69,10 @@ public class LaboratoryTest {
         laboratory.add("sugar", 2.5);
         assertEquals(2.5, laboratory.getQuantity("sugar"));
     }
+
+    @Test
+    public void testAddNullSubstance() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        assertThrows(NullPointerException.class, () -> laboratory.add(null, 5));
+    }
 }
