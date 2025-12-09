@@ -192,4 +192,19 @@ public class LaboratoryTest {
         assertEquals(0.0, laboratory.getQuantity("omelet"));
         assertEquals(0.0, laboratory.getQuantity("mushroom omelet"));
     }
+
+    @Test
+    public void testInitWithReactionsWithInvalidReactionProduct() {
+        String[] substances = {"flour", "sugar", "egg", "mushroom"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("omelet", new HashMap<>(){{
+                put("egg", 1.0);
+            }});
+            put("mushroom omelet", new HashMap<>(){{
+                put("omelet", 1.0);
+                put("mushroom", 3.0);
+            }});
+        }};
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(substances, reactions));
+    }
 }
