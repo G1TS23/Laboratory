@@ -8,11 +8,11 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LaboratoryTest {
 
     private Laboratory laboratory;
-    private final HashMap<String, HashMap<String, Double>> reactions = new HashMap<>();
+    private final HashMap<String, HashMap<String, Double>> mockReactions = new HashMap<>();
 
     @BeforeEach
     public void setup() {
-        reactions.put("cake", new HashMap<>(){{
+        mockReactions.put("cake", new HashMap<>(){{
             put("flour", 2.0);
             put("sugar", 1.0);
         }});
@@ -20,11 +20,11 @@ public class LaboratoryTest {
 
     @Test
     public void testInitializationWithEmptyList() {
-        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{}, reactions));
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{}, mockReactions));
     }
     @Test
     public void testInitializationWithValidList() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
 
         assertEquals(0, laboratory.getQuantity("flour"));
         assertEquals(0, laboratory.getQuantity("sugar"));
@@ -34,36 +34,36 @@ public class LaboratoryTest {
 
     @Test
     public void testInitializationWithDuplicateSubstanceInList() {
-        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}, reactions));
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}, mockReactions));
     }
 
     @Test
     public void testInitializationWithNullArgument() {
-        assertThrows(NullPointerException.class, () -> new Laboratory(null, reactions));
+        assertThrows(NullPointerException.class, () -> new Laboratory(null, mockReactions));
     }
 
     @Test
     public void testAddQuantityToKnownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         laboratory.add("flour", 5);
         assertEquals(5, laboratory.getQuantity("flour"));
     }
 
     @Test
     public void testAddQuantityToUnknownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("milk", 5));
     }
 
     @Test
     public void testAddNegativeQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", -3));
     }
 
     @Test
     public void testMultipleAdditions() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         laboratory.add("egg", 2);
         laboratory.add("egg", 3);
         assertEquals(5, laboratory.getQuantity("egg"));
@@ -71,20 +71,20 @@ public class LaboratoryTest {
 
     @Test
     public void testAddZeroQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", 0));
     }
 
     @Test
     public void testAddDecimalQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         laboratory.add("sugar", 2.5);
         assertEquals(2.5, laboratory.getQuantity("sugar"));
     }
 
     @Test
     public void testAddNullSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
         assertThrows(NullPointerException.class, () -> laboratory.add(null, 5));
     }
 
