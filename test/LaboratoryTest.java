@@ -245,4 +245,17 @@ public class LaboratoryTest {
         assertEquals(3.0, laboratory.getQuantity("egg"));
         assertEquals(1.0, laboratory.getQuantity("cake"));
     }
+
+    @Test
+    public void testMakeUnknownReaction() {
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("flour", 2.0);
+                put("sugar", 1.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+        assertThrows(IllegalArgumentException.class, () -> laboratory.make("omelet", 1.0));
+    }
 }
