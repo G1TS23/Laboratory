@@ -25,4 +25,7 @@ public class Laboratory {
         }
         return 0;
     }
+
+    public void add(String substance, double quantity) {
+    }
 }

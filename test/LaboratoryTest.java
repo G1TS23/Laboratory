@@ -29,4 +29,11 @@ public class LaboratoryTest {
     public void testInitializationWithNullArgument() {
         assertThrows(NullPointerException.class, () -> new Laboratory(null));
     }
+
+    @Test
+    public void testAddQuantityToKnownSubstance() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        laboratory.add("flour", 5);
+        assertEquals(5, laboratory.getQuantity("flour"));
+    }
 }
