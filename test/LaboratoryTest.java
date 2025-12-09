@@ -207,4 +207,16 @@ public class LaboratoryTest {
         }};
         assertThrows(IllegalArgumentException.class, () -> new Laboratory(substances, reactions));
     }
+
+    @Test
+    public void testAddProduct() {
+        String[] substances = {"flour", "sugar", "egg", "mushroom"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("omelet", new HashMap<>(){{
+                put("egg", 3.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+        assertDoesNotThrow(() -> laboratory.add("omelet", 2.0));
+    }
 }
