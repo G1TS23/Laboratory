@@ -27,6 +27,6 @@ public class LaboratoryTest {
 
     @Test
     public void testInitializationWithNullArgument() {
-        assertThrows(IllegalArgumentException.class, () -> new Laboratory(null));
+        assertThrows(NullPointerException.class, () -> new Laboratory(null));
     }
 }
