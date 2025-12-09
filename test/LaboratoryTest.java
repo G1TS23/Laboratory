@@ -36,4 +36,10 @@ public class LaboratoryTest {
         laboratory.add("flour", 5);
         assertEquals(5, laboratory.getQuantity("flour"));
     }
+
+    @Test
+    public void testAddQuantityToUnknownSubstance() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        assertThrows(IllegalArgumentException.class, () -> laboratory.add("milk", 5));
+    }
 }
