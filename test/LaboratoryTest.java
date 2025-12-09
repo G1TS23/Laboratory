@@ -136,4 +136,26 @@ public class LaboratoryTest {
         }};
         assertThrows(IllegalArgumentException.class, () -> new Laboratory(substances, reactions));
     }
+
+    @Test
+    public void testInitWithReactionsWithMoreThanOneQuantityOfOneSubstance(){
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("omelet", new HashMap<>(){{
+                put("egg", 3.0);
+            }});
+        }};
+        assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+    }
+
+    @Test
+    public void testInitWithReactionsWithUnknownSubstance(){
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("milk", 2.0);
+            }});
+        }};
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(substances, reactions));
+    }
 }
