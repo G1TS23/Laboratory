@@ -5,7 +5,7 @@ import java.util.Map;
 public class Laboratory {
 
     private final HashMap<String, Double> substances = new HashMap<>();
-    private final HashMap<String , Double> products = new HashMap<>();
+    private final HashMap<String, Double> products = new HashMap<>();
 
     public Laboratory(String[] substances, HashMap<String, HashMap<String, Double>> reactions) {
         if (substances.length == 0) {
@@ -34,6 +34,7 @@ public class Laboratory {
                     if (!this.substances.containsKey(substance.getKey()) && !reactions.containsKey(substance.getKey())) {
                         throw new IllegalArgumentException("Substance in reactions not found in substance nor product list: " + substance.getKey());
                     } else {
+                        System.out.println("Adding product: " + entry.getKey());
                         this.products.put(entry.getKey(), 0.0);
                     }
                 }
@@ -55,12 +56,16 @@ public class Laboratory {
         if (substance == null) {
             throw new NullPointerException("Substance cannot be null");
         }
-        if (!substances.containsKey(substance)) {
+        if (!substances.containsKey(substance) && !products.containsKey(substance)) {
             throw new IllegalArgumentException("Substance not found");
         }
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
-        substances.compute(substance, (_, currentQuantity) -> currentQuantity + quantity);
+        if (products.containsKey(substance)) {
+            products.compute(substance, (_, currentQuantity) -> currentQuantity + quantity);
+        } else {
+            substances.compute(substance, (_, currentQuantity) -> currentQuantity + quantity);
+        }
     }
 }
