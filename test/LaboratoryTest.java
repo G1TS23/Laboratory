@@ -20,4 +20,9 @@ public class LaboratoryTest {
         assertThrows(IllegalArgumentException.class, () -> laboratory.getQuantity("milk"));
     }
 
+    @Test
+    public void testInitializationWithDuplicateSubstanceInList() {
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}));
+    }
+
 }
