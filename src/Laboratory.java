@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -11,18 +12,8 @@ public class Laboratory {
         }
         if (reactions.isEmpty()) {
             throw new IllegalArgumentException("Reactions cannot be empty");
-        } else {
-            for (Map.Entry<String , HashMap<String, Double>> entry : reactions.entrySet()) {
-                if (entry.getValue().isEmpty()) {
-                    throw new IllegalArgumentException("Reactions must contain at least one substance");
-                }
-                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
-                    if (entry.getValue().size() == 1 && substance.getValue() <= 1.0) {
-                        throw new IllegalArgumentException("Standalone substance quantities must gretter than 1.0");
-                    }
-                }
-            }
         }
+
         for (String substance : substances) {
             if (this.substances.containsKey(substance)) {
                 throw new IllegalArgumentException("Duplicate substance: " + substance);
@@ -30,6 +21,23 @@ public class Laboratory {
                 this.substances.put(substance, 0.0);
             }
         }
+
+        for (Map.Entry<String , HashMap<String, Double>> entry : reactions.entrySet()) {
+            if (entry.getValue().isEmpty()) {
+                throw new IllegalArgumentException("Reactions must contain at least one substance");
+            }
+            for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
+                if (entry.getValue().size() == 1 && substance.getValue() <= 1.0) {
+                    throw new IllegalArgumentException("Standalone substance quantities must gretter than 1.0");
+                } else {
+                    if (!this.substances.containsKey(substance.getKey())) {
+                        throw new IllegalArgumentException("Substance in reactions not found in substance list: " + substance.getKey());
+                    }
+                }
+            }
+        }
+
+
     }
 
     public double getQuantity(String substance) {
