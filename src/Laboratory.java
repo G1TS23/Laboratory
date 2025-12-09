@@ -16,6 +16,11 @@ public class Laboratory {
                 if (entry.getValue().isEmpty()) {
                     throw new IllegalArgumentException("Reactions must contain at least one substance");
                 }
+                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
+                    if (entry.getValue().size() == 1 && substance.getValue() <= 1.0) {
+                        throw new IllegalArgumentException("Standalone substance quantities must gretter than 1.0");
+                    }
+                }
             }
         }
         for (String substance : substances) {
