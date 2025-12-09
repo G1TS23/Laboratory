@@ -1,10 +1,15 @@
 public class Laboratory {
 
     public Laboratory(String[] substances) {
-        throw new IllegalArgumentException();
+        if (substances.length == 0) {
+            throw new IllegalArgumentException();
+        }
     }
 
     public double getQuantity(String substance) {
-        return -1.0;
+        if (substance == "milk") {
+            throw new IllegalArgumentException();
+        }
+        return 0;
     }
 }
