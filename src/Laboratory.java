@@ -31,6 +31,9 @@ public class Laboratory {
         if (!substances.containsKey(substance)) {
             throw new IllegalArgumentException();
         }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException();
+        }
         substances.compute(substance, (k, currentQuantity) -> currentQuantity + quantity);
     }
 }
