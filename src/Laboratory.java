@@ -8,6 +8,9 @@ public class Laboratory {
         if (substances.length == 0) {
             throw new IllegalArgumentException("Substance list cannot be empty");
         }
+        if (reactions.isEmpty()) {
+            throw new IllegalArgumentException("Reactions cannot be empty");
+        }
         for (String substance : substances) {
             if (this.substances.containsKey(substance)) {
                 throw new IllegalArgumentException("Duplicate substance: " + substance);

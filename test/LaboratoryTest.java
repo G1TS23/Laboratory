@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -7,14 +8,23 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LaboratoryTest {
 
     private Laboratory laboratory;
+    private final HashMap<String, HashMap<String, Double>> reactions = new HashMap<>();
+
+    @BeforeEach
+    public void setup() {
+        reactions.put("cake", new HashMap<>(){{
+            put("flour", 2.0);
+            put("sugar", 1.0);
+        }});
+    }
 
     @Test
     public void testInitializationWithEmptyList() {
-        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{}, new HashMap<>()));
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{}, reactions));
     }
     @Test
     public void testInitializationWithValidList() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
 
         assertEquals(0, laboratory.getQuantity("flour"));
         assertEquals(0, laboratory.getQuantity("sugar"));
@@ -24,36 +34,36 @@ public class LaboratoryTest {
 
     @Test
     public void testInitializationWithDuplicateSubstanceInList() {
-        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}, new HashMap<>()));
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}, reactions));
     }
 
     @Test
     public void testInitializationWithNullArgument() {
-        assertThrows(NullPointerException.class, () -> new Laboratory(null, new HashMap<>()));
+        assertThrows(NullPointerException.class, () -> new Laboratory(null, reactions));
     }
 
     @Test
     public void testAddQuantityToKnownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         laboratory.add("flour", 5);
         assertEquals(5, laboratory.getQuantity("flour"));
     }
 
     @Test
     public void testAddQuantityToUnknownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("milk", 5));
     }
 
     @Test
     public void testAddNegativeQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", -3));
     }
 
     @Test
     public void testMultipleAdditions() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         laboratory.add("egg", 2);
         laboratory.add("egg", 3);
         assertEquals(5, laboratory.getQuantity("egg"));
@@ -61,20 +71,20 @@ public class LaboratoryTest {
 
     @Test
     public void testAddZeroQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", 0));
     }
 
     @Test
     public void testAddDecimalQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         laboratory.add("sugar", 2.5);
         assertEquals(2.5, laboratory.getQuantity("sugar"));
     }
 
     @Test
     public void testAddNullSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, new HashMap<>());
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, reactions);
         assertThrows(NullPointerException.class, () -> laboratory.add(null, 5));
     }
 
