@@ -25,4 +25,8 @@ public class LaboratoryTest {
         assertThrows(IllegalArgumentException.class, () -> new Laboratory(new String[]{"flour", "sugar", "flour"}));
     }
 
+    @Test
+    public void testInitializationWithNullArgument() {
+        assertThrows(IllegalArgumentException.class, () -> new Laboratory(null));
+    }
 }
