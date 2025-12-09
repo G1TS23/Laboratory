@@ -108,4 +108,12 @@ public class LaboratoryTest {
         }};
         assertDoesNotThrow(() -> new Laboratory(substances, reactions));
     }
+
+    @Test
+    public void testInitWithNullReactions(){
+        String[] substances = {"flour", "sugar", "egg"};
+        assertThrows(
+                NullPointerException.class,
+                () -> new Laboratory(substances, null));
+    }
 }
