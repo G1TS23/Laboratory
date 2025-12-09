@@ -4,7 +4,7 @@ public class Laboratory {
 
     private final HashMap<String, Double> substances = new HashMap<>();
 
-    public Laboratory(String[] substances) {
+    public Laboratory(String[] substances, HashMap<String, HashMap<String, Double>> reactions) {
         if (substances.length == 0) {
             throw new IllegalArgumentException("Substance list cannot be empty");
         }
