@@ -311,4 +311,25 @@ public class LaboratoryTest {
         assertEquals(4.5, laboratory.getQuantity("egg"));
         assertEquals(0.5, laboratory.getQuantity("cake"));
     }
+
+    @Test
+    public void testMakeKnownReactionWithInsufficientStock() {
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("flour", 2.0);
+                put("sugar", 1.0);
+                put("egg", 3.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+        assertDoesNotThrow(() -> laboratory.add("flour", 2.0));
+        assertDoesNotThrow(() -> laboratory.add("sugar", 1.0));
+        assertDoesNotThrow(() -> laboratory.add("egg", 2.0));
+        assertEquals(2.0, laboratory.getQuantity("flour"));
+        assertEquals(1.0, laboratory.getQuantity("sugar"));
+        assertEquals(2.0, laboratory.getQuantity("egg"));
+
+        assertThrows(IllegalArgumentException.class, () -> laboratory.make("cake", 1.0));
+    }
 }
