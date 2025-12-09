@@ -48,4 +48,12 @@ public class LaboratoryTest {
         laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", -3));
     }
+
+    @Test
+    public void testMultipleAdditions() {
+        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"});
+        laboratory.add("egg", 2);
+        laboratory.add("egg", 3);
+        assertEquals(5, laboratory.getQuantity("egg"));
+    }
 }
