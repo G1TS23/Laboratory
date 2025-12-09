@@ -24,7 +24,7 @@ public class LaboratoryTest {
     }
     @Test
     public void testInitializationWithValidList() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
 
         assertEquals(0, laboratory.getQuantity("flour"));
         assertEquals(0, laboratory.getQuantity("sugar"));
@@ -44,47 +44,47 @@ public class LaboratoryTest {
 
     @Test
     public void testAddQuantityToKnownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
-        laboratory.add("flour", 5);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
+        assertDoesNotThrow(() -> laboratory.add("flour", 5));
         assertEquals(5, laboratory.getQuantity("flour"));
     }
 
     @Test
     public void testAddQuantityToUnknownSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("milk", 5));
     }
 
     @Test
     public void testAddNegativeQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
+        assertDoesNotThrow(() -> laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", -3));
     }
 
     @Test
     public void testMultipleAdditions() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
-        laboratory.add("egg", 2);
-        laboratory.add("egg", 3);
+        assertDoesNotThrow(() -> laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
+        assertDoesNotThrow(() -> laboratory.add("egg", 2));
+        assertDoesNotThrow(() -> laboratory.add("egg", 3));
         assertEquals(5, laboratory.getQuantity("egg"));
     }
 
     @Test
     public void testAddZeroQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
         assertThrows(IllegalArgumentException.class, () -> laboratory.add("sugar", 0));
     }
 
     @Test
     public void testAddDecimalQuantity() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
-        laboratory.add("sugar", 2.5);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
+        assertDoesNotThrow(() -> laboratory.add("sugar", 2.5));
         assertEquals(2.5, laboratory.getQuantity("sugar"));
     }
 
     @Test
     public void testAddNullSubstance() {
-        laboratory = new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(new String[]{"flour", "sugar", "egg"}, mockReactions));
         assertThrows(NullPointerException.class, () -> laboratory.add(null, 5));
     }
 
@@ -171,7 +171,7 @@ public class LaboratoryTest {
                 put("egg", 3.0);
             }});
         }};
-        laboratory = new Laboratory(substances, reactions);
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
         assertEquals(0.0, laboratory.getQuantity("cake"));
         assertEquals(0.0, laboratory.getQuantity("omelet"));
     }
