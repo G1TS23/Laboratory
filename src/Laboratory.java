@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -41,7 +40,7 @@ public class Laboratory {
     }
 
     public double getQuantity(String substance) {
-        if (isNotInStock(substance)) {
+        if (!isReferenced(substance)) {
             throw new IllegalArgumentException("Substance not found");
         }
         return substances.get(substance);
@@ -51,7 +50,7 @@ public class Laboratory {
         if (substance == null) {
             throw new NullPointerException("Substance cannot be null");
         }
-        if (isNotInStock(substance)) {
+        if (!isReferenced(substance)) {
             throw new IllegalArgumentException("Substance not found");
         }
         if (quantity <= 0) {
@@ -61,37 +60,39 @@ public class Laboratory {
     }
 
     public void make(String reaction, double quantity) {
-        if (isNotInStock(reaction)) {
+        if (!reactions.containsKey(reaction)) {
             throw new IllegalArgumentException("Reaction not found");
         }
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
-        for (Map.Entry<String, HashMap<String, Double>> entry : reactions.entrySet()) {
-
-                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
-                    String substanceName = substance.getKey();
-                    double requiredQuantity = substance.getValue() * quantity;
-                    if (substances.get(substanceName) < requiredQuantity) {
-                        throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
-                    }
-                }
-                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
-                    String substanceName = substance.getKey();
-                    double requiredQuantity = substance.getValue() * quantity;
-                    computeSubstance(substanceName, substances.get(substanceName) - requiredQuantity);
-                }
-                computeSubstance(reaction, substances.get(reaction) + quantity);
-
+        HashMap<String, Double> expectedReaction = reactions.get(reaction);
+        HashMap<String, Double> requiredSubstances = new HashMap<>();
+        for (Map.Entry<String, Double> substance : expectedReaction.entrySet()) {
+            String substanceName = substance.getKey();
+            double requiredQuantity = substance.getValue() * quantity;
+            if (substances.get(substanceName) < requiredQuantity) {
+                throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
+            } else {
+                requiredSubstances.put(substanceName, substances.get(substanceName) - requiredQuantity);
+            }
         }
+        computeSubstances(requiredSubstances);
+        computeSubstance(reaction, substances.get(reaction) + quantity);
     }
 
     private void computeSubstance(String substance, double quantity) {
         this.substances.put(substance, quantity);
     }
 
-    private boolean isNotInStock(String item) {
-        return !substances.containsKey(item);
+    private void computeSubstances(HashMap<String, Double> substances) {
+        for (Map.Entry<String, Double> entry : substances.entrySet()) {
+            computeSubstance(entry.getKey(), entry.getValue());
+        }
+    }
+
+    private boolean isReferenced(String item) {
+        return substances.containsKey(item);
     }
 
 }
