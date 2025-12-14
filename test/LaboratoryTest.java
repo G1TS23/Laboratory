@@ -332,4 +332,22 @@ public class LaboratoryTest {
 
         assertThrows(IllegalArgumentException.class, () -> laboratory.make("cake", 1.0));
     }
+
+    @Test
+    public void testMakeUnknownReactionButKnowSubstance() {
+        String[] substances = {"flour", "sugar", "egg"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("cake", new HashMap<>(){{
+                put("flour", 2.0);
+                put("sugar", 1.0);
+            }});
+        }};
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+
+        assertDoesNotThrow(() -> laboratory.add("flour", 2.0));
+        assertDoesNotThrow(() -> laboratory.add("sugar", 1.0));
+        assertEquals(2.0, laboratory.getQuantity("flour"));
+        assertEquals(1.0, laboratory.getQuantity("sugar"));
+        assertThrows(IllegalArgumentException.class, () -> laboratory.make("flour", 1.0));
+    }
 }
