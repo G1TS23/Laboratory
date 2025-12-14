@@ -68,12 +68,21 @@ public class Laboratory {
             throw new IllegalArgumentException("Quantity must be positive");
         }
         for (Map.Entry<String, HashMap<String, Double>> entry : reactions.entrySet()) {
-            for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
-                String substanceName = substance.getKey();
-                double requiredQuantity = substance.getValue() * quantity;
-                computeSubstance(substanceName, substances.get(substanceName) - requiredQuantity);
-            }
-            computeSubstance(reaction, substances.get(reaction) + quantity);
+
+                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
+                    String substanceName = substance.getKey();
+                    double requiredQuantity = substance.getValue() * quantity;
+                    if (substances.get(substanceName) < requiredQuantity) {
+                        throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
+                    }
+                }
+                for (Map.Entry<String, Double> substance : entry.getValue().entrySet()) {
+                    String substanceName = substance.getKey();
+                    double requiredQuantity = substance.getValue() * quantity;
+                    computeSubstance(substanceName, substances.get(substanceName) - requiredQuantity);
+                }
+                computeSubstance(reaction, substances.get(reaction) + quantity);
+
         }
     }
 
