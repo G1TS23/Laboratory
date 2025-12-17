@@ -339,7 +339,7 @@ public class LaboratoryTest {
     }
 
     @Test
-    public void testMakeUnknownReactionButKnowSubstance() {
+    public void testMakeUnknownReactionButKnownSubstance() {
         String[] substances = {"flour", "sugar", "egg"};
         HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
             put("cake", new HashMap<>(){{

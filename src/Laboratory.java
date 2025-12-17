@@ -97,5 +97,4 @@ public class Laboratory {
     private boolean isReferenced(String item) {
         return substances.containsKey(item);
     }
-
 }
