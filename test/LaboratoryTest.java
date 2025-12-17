@@ -453,4 +453,33 @@ public class LaboratoryTest {
         assertEquals(8.0, laboratory.getQuantity("mushroom"));
         assertEquals(0.6666666666666666, laboratory.getQuantity("mushroom omelet"));
     }
+
+    @Test
+    public void testTP() {
+        String[] substances = {"B", "D"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("A", new HashMap<>(){{
+                put("B", 1.0);
+                put("C", 1.0);
+            }});
+            put("C", new HashMap<>(){{
+                put("A", 0.2);
+                put("D", 1.0);
+            }});
+        }};
+
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+
+        assertDoesNotThrow(() -> laboratory.add("B", 1.0));
+        assertDoesNotThrow(() -> laboratory.add("C", 0.5));
+        assertDoesNotThrow(() -> laboratory.add("A", 0.1));
+        assertDoesNotThrow(() -> laboratory.add("D", 0.5));
+
+        assertDoesNotThrow(() -> laboratory.make("A", 1));
+
+        assertEquals(0.0, laboratory.getQuantity("B"));
+        assertEquals(0.0, laboratory.getQuantity("C"));
+        assertEquals(0.0, laboratory.getQuantity("D"));
+        assertEquals(1, laboratory.getQuantity("A"));
+    }
 }
