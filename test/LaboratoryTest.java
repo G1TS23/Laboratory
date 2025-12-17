@@ -429,4 +429,28 @@ public class LaboratoryTest {
         assertEquals(7.0, laboratory.getQuantity("mushroom"));
         assertEquals(1.0, laboratory.getQuantity("mushroom omelet"));
     }
+
+    @Test
+    public void testMakeTheMostOfReactionInAnotherReactionWhenNeeded() {
+        String[] substances = {"flour", "sugar", "egg", "mushroom"};
+        HashMap<String, HashMap<String, Double>> reactions = new HashMap<>(){{
+            put("omelet", new HashMap<>(){{
+                put("egg", 3.0);
+            }});
+            put("mushroom omelet", new HashMap<>(){{
+                put("omelet", 1.0);
+                put("mushroom", 3.0);
+            }});
+        }};
+
+        laboratory = assertDoesNotThrow(() -> new Laboratory(substances, reactions));
+
+        assertDoesNotThrow(() -> laboratory.add("egg", 2.0));
+        assertDoesNotThrow(() -> laboratory.add("mushroom", 10.0));
+        assertDoesNotThrow(() -> laboratory.make("mushroom omelet", 1.0));
+
+        assertEquals(0.0, laboratory.getQuantity("egg"));
+        assertEquals(8.0, laboratory.getQuantity("mushroom"));
+        assertEquals(0.6666666666666666, laboratory.getQuantity("mushroom omelet"));
+    }
 }
