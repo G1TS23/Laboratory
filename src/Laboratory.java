@@ -80,7 +80,14 @@ public class Laboratory {
                 }
             }
             if (substances.get(substanceName) < requiredQuantity && substances.get(substanceName) != 0) {
-                maxQuantity = Math.min(substances.get(substanceName) / (substance.getValue() * quantity), maxQuantity);
+                try{
+                make(substanceName, requiredQuantity);
+                } catch (IllegalArgumentException e){
+                    System.out.println(e.getMessage());
+                }
+                if(substances.get(substanceName) != requiredQuantity) {
+                    maxQuantity = Math.min(substances.get(substanceName) / (substance.getValue() * quantity), maxQuantity);
+                }
             }
             requiredSubstances.put(substanceName, requiredQuantity);
         }
