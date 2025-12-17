@@ -330,7 +330,12 @@ public class LaboratoryTest {
         assertEquals(1.0, laboratory.getQuantity("sugar"));
         assertEquals(2.0, laboratory.getQuantity("egg"));
 
-        assertThrows(IllegalArgumentException.class, () -> laboratory.make("cake", 1.0));
+        assertDoesNotThrow(() -> laboratory.make("cake", 1.0));
+
+        assertEquals(0.6666666666666667, laboratory.getQuantity("flour"));
+        assertEquals(0.33333333333333337, laboratory.getQuantity("sugar"));
+        assertEquals(0.0, laboratory.getQuantity("egg"));
+        assertEquals(0.6666666666666666, laboratory.getQuantity("cake"));
     }
 
     @Test

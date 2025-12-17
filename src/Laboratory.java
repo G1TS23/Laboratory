@@ -68,26 +68,29 @@ public class Laboratory {
         }
         HashMap<String, Double> expectedReaction = reactions.get(reaction);
         HashMap<String, Double> requiredSubstances = new HashMap<>();
+        double maxQuantity = 1;
         for (Map.Entry<String, Double> substance : expectedReaction.entrySet()) {
             String substanceName = substance.getKey();
             double requiredQuantity = substance.getValue() * quantity;
-            if (substances.get(substanceName) < requiredQuantity) {
+            if (substances.get(substanceName) == 0) {
                 throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
-            } else {
-                requiredSubstances.put(substanceName, substances.get(substanceName) - requiredQuantity);
             }
+            if (substances.get(substanceName) < requiredQuantity && substances.get(substanceName) != 0) {
+                maxQuantity = Math.min(substances.get(substanceName) / (substance.getValue() * quantity), maxQuantity);
+            }
+            requiredSubstances.put(substanceName, requiredQuantity);
         }
-        computeSubstances(requiredSubstances);
-        computeSubstance(reaction, substances.get(reaction) + quantity);
+        computeSubstances(requiredSubstances, maxQuantity);
+        computeSubstance(reaction, substances.get(reaction) + quantity * maxQuantity);
     }
 
     private void computeSubstance(String substance, double quantity) {
         this.substances.put(substance, quantity);
     }
 
-    private void computeSubstances(HashMap<String, Double> substances) {
+    private void computeSubstances(HashMap<String, Double> substances, double factor) {
         for (Map.Entry<String, Double> entry : substances.entrySet()) {
-            computeSubstance(entry.getKey(), entry.getValue());
+            computeSubstance(entry.getKey(), this.substances.get(entry.getKey()) - entry.getValue() * factor);
         }
     }
 
