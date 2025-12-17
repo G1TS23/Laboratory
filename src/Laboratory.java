@@ -73,7 +73,11 @@ public class Laboratory {
             String substanceName = substance.getKey();
             double requiredQuantity = substance.getValue() * quantity;
             if (substances.get(substanceName) == 0) {
-                throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
+                try{
+                    make(substanceName, requiredQuantity);
+                } catch (IllegalArgumentException e){
+                    throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
+                }
             }
             if (substances.get(substanceName) < requiredQuantity && substances.get(substanceName) != 0) {
                 maxQuantity = Math.min(substances.get(substanceName) / (substance.getValue() * quantity), maxQuantity);
