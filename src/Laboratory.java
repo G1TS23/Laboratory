@@ -81,7 +81,7 @@ public class Laboratory {
             }
             if (substances.get(substanceName) < requiredQuantity) {
                 try{
-                make(substanceName, requiredQuantity);
+                make(substanceName, requiredQuantity - substances.get(substanceName));
                 } catch (IllegalArgumentException e){
                     System.out.println(e.getMessage());
                 }
