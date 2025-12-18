@@ -79,7 +79,7 @@ public class Laboratory {
                     throw new IllegalArgumentException("Insufficient quantity of substance: " + substanceName);
                 }
             }
-            if (substances.get(substanceName) < requiredQuantity && substances.get(substanceName) != 0) {
+            if (substances.get(substanceName) < requiredQuantity) {
                 try{
                 make(substanceName, requiredQuantity);
                 } catch (IllegalArgumentException e){
